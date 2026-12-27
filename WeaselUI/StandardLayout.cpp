@@ -7,9 +7,12 @@ const wstring StandardLayout::_next = L">";
 
 namespace {
 wstring FormatCandidateLabel(const wstring& label, const wchar_t* format) {
-  wchar_t buffer[128];
-  swprintf_s<128>(buffer, format, label.c_str());
-  return wstring(buffer);
+  wstring result = format ? format : L"%s.";
+  size_t pos = result.find(L"%s");
+  if (pos != wstring::npos) {
+    result.replace(pos, 2, label);
+  }
+  return result;
 }
 }  // namespace
 

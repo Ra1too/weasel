@@ -318,6 +318,13 @@ class DebugStream {
   bool enabled_;
   std::wstringstream ss;
 };
+class NullStream {
+ public:
+  template <typename T>
+  NullStream& operator<<(const T&) {
+    return *this;
+  }
+};
 inline std::string current_time() {
   using namespace std::chrono;
   auto now = system_clock::now();
@@ -334,7 +341,11 @@ inline std::string current_time() {
 #define DEBUG DebugStream(__FILE__, __LINE__)
 
 #define LOG(x) DEBUG << #x << ": "
+#ifdef NDEBUG
+#define DLOG(x) NullStream()
+#else
 #define DLOG(x) LOG(x)
+#endif
 
 using wstring = std::wstring;
 using string = std::string;
